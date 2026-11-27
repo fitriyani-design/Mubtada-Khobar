@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI Nahwu Tathbiqy - Al-Mubtada' & Al-Khabar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (Pixar-like rounded font), Plus Jakarta Sans, & Amiri (Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tone.js untuk Efek Suara Interaktif Tanpa URL Eksternal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Gaya Kustom 3D Pixar / Claymorphism */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 45%, #fef3c7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #1e293b;
+        }
+
+        h1, h2, h3, .font-pixar {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .font-arab {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            line-height: 2.1;
+        }
+
+        /* Efek Kartu 3D Clay / Pixar */
+        .pixar-card {
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 28px;
+            box-shadow: 
+                0 16px 32px -8px rgba(14, 116, 144, 0.18),
+                inset 0 -6px 0 rgba(203, 213, 225, 0.6),
+                inset 0 4px 8px rgba(255, 255, 255, 1);
+            border: 3px solid #ffffff;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+
+        .pixar-card-hover:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 
+                0 22px 38px -8px rgba(14, 116, 144, 0.25),
+                inset 0 -6px 0 rgba(203, 213, 225, 0.7),
+                inset 0 4px 10px rgba(255, 255, 255, 1);
+        }
+
+        /* Tombol 3D Empuk (Squishy Pixar Button) */
+        .pixar-btn {
+            font-family: 'Fredoka', sans-serif;
+            border-radius: 20px;
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .pixar-btn:active {
+            transform: translateY(4px) scale(0.97);
+        }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+            color: white;
+            box-shadow: 0 6px 0 #0369a1, 0 10px 20px rgba(2, 132, 199, 0.35);
+            border: 2px solid #7dd3fc;
+        }
+        .btn-blue:active { box-shadow: 0 2px 0 #0369a1; }
+
+        .btn-amber {
+            background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+            color: white;
+            box-shadow: 0 6px 0 #b45309, 0 10px 20px rgba(217, 119, 6, 0.35);
+            border: 2px solid #fde68a;
+        }
+        .btn-amber:active { box-shadow: 0 2px 0 #b45309; }
+
+        .btn-emerald {
+            background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+            color: white;
+            box-shadow: 0 6px 0 #047857, 0 10px 20px rgba(5, 150, 105, 0.35);
+            border: 2px solid #a7f3d0;
+        }
+        .btn-emerald:active { box-shadow: 0 2px 0 #047857; }
+
+        .btn-purple {
+            background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%);
+            color: white;
+            box-shadow: 0 6px 0 #5b21b6, 0 10px 20px rgba(124, 58, 237, 0.35);
+            border: 2px solid #ddd6fe;
+        }
+        .btn-purple:active { box-shadow: 0 2px 0 #5b21b6; }
+
+        .btn-rose {
+            background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+            color: white;
+            box-shadow: 0 6px 0 #be123c, 0 10px 20px rgba(225, 29, 72, 0.35);
+            border: 2px solid #fecdd3;
+        }
+        .btn-rose:active { box-shadow: 0 2px 0 #be123c; }
+
+        .btn-teal {
+            background: linear-gradient(180deg, #2dd4bf 0%, #0d9488 100%);
+            color: white;
+            box-shadow: 0 6px 0 #0f766e, 0 10px 20px rgba(13, 148, 136, 0.35);
+            border: 2px solid #99f6e4;
+        }
+        .btn-teal:active { box-shadow: 0 2px 0 #0f766e; }
+
+        .btn-nav-active {
+            transform: translateY(-3px) scale(1.04);
+            ring: 4px solid #fef08a;
+        }
+
+        /* Animasi Mengambang 3D */
+        @keyframes float3D {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1.5deg); }
+        }
+        .animate-float {
+            animation: float3D 4s ease-in-out infinite;
+        }
+
+        /* Latar Belakang Dekoratif Bola 3D */
+        .orb-3d {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(1px);
+        }
+
+        /* Kotak Pesan Pengganti Alert */
+        #toast-box {
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+</head>
+<body class="relative pb-16">
+
+    <!-- Elemen Dekoratif 3D Pixar di Latar Belakang -->
+    <div class="orb-3d w-64 h-64 -top-16 -left-16 bg-gradient-to-br from-sky-300/60 to-blue-500/30 shadow-inner"></div>
+    <div class="orb-3d w-80 h-80 top-1/3 -right-24 bg-gradient-to-br from-amber-200/70 to-orange-400/30"></div>
+    <div class="orb-3d w-72 h-72 -bottom-20 left-1/4 bg-gradient-to-br from-emerald-200/60 to-teal-400/30"></div>
+
+    <!-- Notifikasi Toast Interaktif (Pengganti alert) -->
+    <div id="toast-box" class="fixed top-5 right-5 z-50 transform translate-x-[150%] opacity-0 max-w-sm">
+        <div id="toast-content" class="pixar-card px-5 py-4 flex items-center gap-3 border-2 border-amber-300 bg-white">
+            <span id="toast-icon" class="text-2xl">✨</span>
+            <p id="toast-msg" class="font-semibold text-slate-700 text-sm"></p>
+        </div>
+    </div>
+
+    <!-- Kontainer Utama -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 pt-6 sm:pt-8">
+
+        <!-- Header Utama Gaya 3D Studio -->
+        <header class="pixar-card p-6 sm:p-8 mb-6 bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white border-sky-200 relative overflow-hidden">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left space-y-2">
+                    <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide border border-white/30">
+                        <span>🕌</span> NAHWU TATHBIQY • KELAS 2 SMP PONDOK PESANTREN
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold drop-shadow-md tracking-tight">
+                        المُبْتَدَأُ وَالْخَبَرُ
+                    </h1>
+                    <p class="text-sky-100 text-base sm:text-lg font-medium">
+                        Bab Isim-Isim yang Dirafa'kan (<span class="font-arab text-xl">الْمَرْفُوعَاتُ مِنَ الْأَسْمَاءِ</span>)
+                    </p>
+                </div>
+
+                <!-- Ilustrasi Maskot Santri 3D SVG -->
+                <div class="animate-float flex-shrink-0">
+                    <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-b from-amber-200 to-amber-400 p-2 shadow-xl border-4 border-white flex items-center justify-center">
+                        <svg viewBox="0 0 120 120" class="w-full h-full">
+                            <!-- Latar Lingkaran -->
+                            <circle cx="60" cy="60" r="54" fill="#e0f2fe"/>
+                            <!-- Badan Baju Koko -->
+                            <path d="M28 112 C28 86, 92 86, 92 112 Z" fill="#10b981"/>
+                            <path d="M52 86 L60 102 L68 86 Z" fill="#ffffff"/>
+                            <!-- Leher & Kepala 3D -->
+                            <rect x="52" y="72" width="16" height="16" rx="6" fill="#fed7aa"/>
+                            <circle cx="60" cy="54" r="24" fill="#ffedd5"/>
+                            <!-- Pipi Merona Pixar -->
+                            <circle cx="47" cy="60" r="4" fill="#fda4af" opacity="0.7"/>
+                            <circle cx="73" cy="60" r="4" fill="#fda4af" opacity="0.7"/>
+                            <!-- Mata Besar Ekspresif -->
+                            <circle cx="51" cy="52" r="4" fill="#1e293b"/>
+                            <circle cx="52.5" cy="50.5" r="1.5" fill="#ffffff"/>
+                            <circle cx="69" cy="52" r="4" fill="#1e293b"/>
+                            <circle cx="70.5" cy="50.5" r="1.5" fill="#ffffff"/>
+                            <!-- Senyum Ceria -->
+                            <path d="M53 63 Q60 70 67 63" stroke="#9a3412" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                            <!-- Peci Santri -->
+                            <path d="M37 38 C37 24, 83 24, 83 38 L83 43 L37 43 Z" fill="#1e293b"/>
+                            <rect x="37" y="40" width="46" height="3" fill="#f59e0b"/>
+                            <!-- Kitab Kuning di Tangan -->
+                            <rect x="36" y="88" width="48" height="22" rx="4" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+                            <line x1="60" y1="88" x2="60" y2="110" stroke="#ca8a04" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigasi Utama 6 Menu (Responsif Grid) -->
+        <nav aria-label="Menu Utama" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-8">
+            <button onclick="switchTab('panduan')" id="nav-panduan" class="pixar-btn btn-blue py-3.5 px-3 flex flex-col items-center justify-center gap-1.5 text-sm sm:text-base font-bold">
+                <i class="fa-solid fa-compass text-xl"></i>
+                <span>1. Panduan</span>
+            </button>
+            <button onclick="switchTab('tujuan')" id="nav-tujuan" class="pixar-btn btn-amber py-3.5 px-3 flex flex-col items-center justify-center gap-1.5 text-sm sm:text-base font-bold">
+                <i class="fa-solid fa-bullseye text-xl"></i>
+                <span>2. Tujuan</span>
+            </button>
+            <button onclick="switchTab('materi')" id="nav-materi" class="pixar-btn btn-emerald py-3.5 px-3 flex flex-col items-center justify-center gap-1.5 text-sm sm:text-base font-bold">
+                <i class="fa-solid fa-book-open-reader text-xl"></i>
+                <span>3. Materi</span>
+            </button>
+            <button onclick="switchTab('gim')" id="nav-gim" class="pixar-btn btn-purple py-3.5 px-3 flex flex-col items-center justify-center gap-1.5 text-sm sm:text-base font-bold">
+                <i class="fa-solid fa-gamepad text-xl"></i>
+                <span>4. Gim Seru</span>
+            </button>
+            <button onclick="switchTab('kuis')" id="nav-kuis" class="pixar-btn btn-rose py-3.5 px-3 flex flex-col items-center justify-center gap-1.5 text-sm sm:text-base font-bold">
+                <i class="fa-solid fa-trophy text-xl"></i>
+                <span>5. Kuis (5 PG)</span>
+            </button>
+            <button onclick="switchTab('pengembang')" id="nav-pengembang" class="pixar-btn btn-teal py-3.5 px-3 flex flex-col items-center justify-center gap-1.5 text-sm sm:text-base font-bold">
+                <i class="fa-solid fa-user-graduate text-xl"></i>
+                <span>6. Pengembang</span>
+            </button>
+        </nav>
+
+        <!-- AREA KONTEN DINAMIS -->
+        <main id="content-area">
+
+            <!-- ================= 1. PANDUAN PENGGUNAAN ================= -->
+            <section id="sec-panduan" class="space-y-6">
+                <div class="pixar-card p-6 sm:p-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl shadow-inner">
+                            🧭
+                        </div>
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Panduan Penggunaan MPI</h2>
+                            <p class="text-slate-500 text-sm sm:text-base">Ikuti langkah mudah berikut untuk belajar Nahwu Tathbiqy</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl bg-sky-50 border-2 border-sky-200 flex gap-4 items-start">
+                            <span class="w-10 h-10 rounded-xl bg-sky-500 text-white font-pixar font-bold flex items-center justify-center flex-shrink-0 text-lg shadow">1</span>
+                            <div>
+                                <h3 class="font-bold text-lg text-sky-900">Cek Tujuan Pembelajaran</h3>
+                                <p class="text-slate-600 text-sm mt-1">Buka menu <b>Tujuan</b> untuk mengetahui kompetensi yang harus dikuasai santri pada bab Mubtada' dan Khobar.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-200 flex gap-4 items-start">
+                            <span class="w-10 h-10 rounded-xl bg-emerald-500 text-white font-pixar font-bold flex items-center justify-center flex-shrink-0 text-lg shadow">2</span>
+                            <div>
+                                <h3 class="font-bold text-lg text-emerald-900">Pahami Qawaid & Materi</h3>
+                                <p class="text-slate-600 text-sm mt-1">Baca kaidah kitab (<span class="font-arab">القواعد</span>), hukum i'rab rafa', tanda rafa' (Dhammah & Wawu), serta contoh penerapannya.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-purple-50 border-2 border-purple-200 flex gap-4 items-start">
+                            <span class="w-10 h-10 rounded-xl bg-purple-500 text-white font-pixar font-bold flex items-center justify-center flex-shrink-0 text-lg shadow">3</span>
+                            <div>
+                                <h3 class="font-bold text-lg text-purple-900">Mainkan 3 Gim Interaktif</h3>
+                                <p class="text-slate-600 text-sm mt-1">Asah ketajaman analisis Nahwu melalui 3 permainan seru: <i>Detektif Mubtada-Khobar</i>, <i>Jodohkan Kalimat</i>, dan <i>Tangkap Tanda Rafa'</i>.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-rose-50 border-2 border-rose-200 flex gap-4 items-start">
+                            <span class="w-10 h-10 rounded-xl bg-rose-500 text-white font-pixar font-bold flex items-center justify-center flex-shrink-0 text-lg shadow">4</span>
+                            <div>
+                                <h3 class="font-bold text-lg text-rose-900">Kerjakan Kuis Evaluasi</h3>
+                                <p class="text-slate-600 text-sm mt-1">Jawab 5 soal pilihan ganda untuk mengukur pemahamanmu dan dapatkan skor beserta pembahasannya.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 text-center">
+                        <button onclick="switchTab('tujuan')" class="pixar-btn btn-blue px-8 py-3.5 text-lg font-bold">
+                            Mulai Belajar Sekarang <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= 2. TUJUAN PEMBELAJARAN ================= -->
+            <section id="sec-tujuan" class="hidden space-y-6">
+                <div class="pixar-card p-6 sm:p-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl shadow-inner">
+                            🎯
+                        </div>
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Tujuan Pembelajaran</h2>
+                            <p class="text-slate-500 text-sm sm:text-base">Target capaian santri kelas 2 SMP Pondok Pesantren</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-200 rounded-3xl p-6 mb-6">
+                        <p class="text-amber-900 font-semibold text-base sm:text-lg mb-4">
+                            Setelah mempelajari materi <b>Al-Mubtada' wa Al-Khabar</b> pada bab <i>Isim-Isim Marfu'</i> menggunakan media ini, murid diharapkan mampu:
+                        </p>
+                        <div class="space-y-4">
+                            <div class="pixar-card p-4 bg-white flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-amber-400 text-white flex items-center justify-center text-2xl font-bold flex-shrink-0 shadow">
+                                    1
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg text-slate-800">Membedakan Pengertian Mubtada' dan Khobar</h3>
+                                    <p class="text-slate-600 text-sm">Mampu menjelaskan perbedaan fungsi, posisi, dan kaidah antara <b>Al-Mubtada'</b> dan <b>Al-Khabar</b> dalam menyusun <i>Jumlah Ismiyyah</i>.</p>
+                                </div>
+                            </div>
+
+                            <div class="pixar-card p-4 bg-white flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-2xl font-bold flex-shrink-0 shadow">
+                                    2
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg text-slate-800">Menyebutkan Contoh Kalimat Mubtada' dan Khobar</h3>
+                                    <p class="text-slate-600 text-sm">Mampu membuat dan menyebutkan contoh kalimat <i>Mubtada'</i> dan <i>Khobar</i> yang benar sesuai kaidah tanda rafa' (<i>Dhammah</i> untuk Mufrad dan <i>Wawu</i> untuk Jamak Mudzakkar Salim).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <button onclick="switchTab('panduan')" class="pixar-btn bg-slate-200 text-slate-700 px-5 py-2.5 font-bold hover:bg-slate-300">
+                            <i class="fa-solid fa-arrow-left mr-1"></i> Panduan
+                        </button>
+                        <button onclick="switchTab('materi')" class="pixar-btn btn-emerald px-6 py-3 font-bold">
+                            Lanjut ke Materi <i class="fa-solid fa-book-open ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= 3. MATERI (SESUAI DOKUMEN UPLOAD) ================= -->
+            <section id="sec-materi" class="hidden space-y-6">
+                <div class="pixar-card p-6 sm:p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl shadow-inner">
+                                📖
+                            </div>
+                            <div>
+                                <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Materi: القَوَاعِدُ وَالْمَادَّةُ</h2>
+                                <p class="text-slate-500 text-sm">Sesuai Modul Kitab Nahwu Tathbiqy (Bab Isim-Isim Marfu')</p>
+                            </div>
+                        </div>
+                        <span class="bg-emerald-100 text-emerald-800 px-4 py-1.5 rounded-full text-xs font-bold border border-emerald-300">
+                            Klik kartu contoh untuk melihat I'rab!
+                        </span>
+                    </div>
+
+                    <!-- BAGIAN 1: AL-QAWAID (DARI GAMBAR UPLOAD BAGIAN ATAS) -->
+                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-3xl p-5 sm:p-6 mb-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-emerald-600 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Bagian 1 • Kaidah Utama</span>
+                            <h3 class="font-arab text-2xl sm:text-3xl font-bold text-emerald-900">القَوَاعِدُ :</h3>
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- Kaidah Mubtada -->
+                            <div class="pixar-card p-5 bg-white border-l-8 border-l-sky-500">
+                                <p class="font-arab text-2xl sm:text-3xl text-slate-900 font-bold mb-2 leading-loose">
+                                    - <span class="text-sky-600">المُبْتَدَأُ:</span> هُوَ اسْمٌ مَرْفُوعٌ عَارٍ عَنِ الْعَوَامِلِ اللَّفْظِيَّةِ غَيْرِ الزَّائِدَةِ، وَيَقَعُ غَالِبًا فِي أَوَّلِ الْجُمْلَةِ.
+                                </p>
+                                <div class="bg-sky-50 rounded-xl p-3 text-sm sm:text-base text-slate-700 border border-sky-100">
+                                    <b class="text-sky-700">Artinya:</b> <b>Mubtada'</b> adalah isim yang dirafa'kan (marfu') yang terbebas dari amil-amil lafzhiyah selain huruf tambahan (za'idah), dan umumnya terletak di <b>awal kalimat</b>.
+                                </div>
+                            </div>
+
+                            <!-- Kaidah Khobar -->
+                            <div class="pixar-card p-5 bg-white border-l-8 border-l-amber-500">
+                                <p class="font-arab text-2xl sm:text-3xl text-slate-900 font-bold mb-2 leading-loose">
+                                    - <span class="text-amber-600">الْخَبَرُ:</span> هُوَ الْجُزْءُ الَّذِي تَتِمُّ بِهِ الْفَائِدَةُ مَعَ الْمُبْتَدَإِ وَيُكَوِّنُ مَعَهُ جُمْلَةً مُفِيدَةً تُسَمَّى <span class="text-emerald-700">(الْجُمْلَةَ الِاسْمِيَّةَ)</span>.
+                                </p>
+                                <div class="bg-amber-50 rounded-xl p-3 text-sm sm:text-base text-slate-700 border border-amber-100">
+                                    <b class="text-amber-700">Artinya:</b> <b>Khobar</b> adalah bagian yang menyempurnakan faedah (makna) bersama Mubtada', dan keduanya membentuk kalimat sempurna yang disebut <b>Jumlah Ismiyyah</b> (<span class="font-arab font-bold">الجملة الاسمية</span>).
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BAGIAN 2: AL-MADDAH / HUKUM I'RAB (DARI GAMBAR UPLOAD BAGIAN BAWAH) -->
+                    <div class="bg-gradient-to-br from-sky-50 to-indigo-50 border-2 border-sky-200 rounded-3xl p-5 sm:p-6 mb-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-sky-600 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Bagian 2 • Hukum I'rab</span>
+                            <h3 class="font-arab text-2xl sm:text-3xl font-bold text-sky-900">الْمَادَّةُ :</h3>
+                        </div>
+
+                        <div class="pixar-card p-5 bg-white border-l-8 border-l-indigo-500">
+                            <p class="font-arab text-2xl sm:text-3xl text-slate-900 font-bold mb-3 leading-loose">
+                                حُكْمُهُمَا الْإِعْرَابِيُّ: <span class="text-indigo-600">الرَّفْعُ دَائِمًا</span>، وَتُطَابِقُ عَلَامَاتُ الرَّفْعِ (<span class="text-emerald-600">الضَّمَّةُ فِي الْمُفْرَدِ</span>، <span class="text-rose-600">الْوَاوُ فِي جَمْعِ الْمُذَكَّرِ السَّالِمِ</span>).
+                            </p>
+                            <div class="bg-indigo-50 rounded-xl p-4 text-sm sm:text-base text-slate-700 border border-indigo-100 space-y-2">
+                                <p><b class="text-indigo-800">Artinya:</b> Hukum i'rab keduanya (Mubtada' dan Khobar) adalah <b>selalu Rafa' (Marfu')</b>, dan tanda rafa'-nya menyesuaikan jenis isimnya:</p>
+                                <ul class="list-disc list-inside space-y-1 pl-2">
+                                    <li><b class="text-emerald-700">Dhammah (الضَّمَّةُ)</b> apabila berbentuk <b>Isim Mufrad</b> (tunggal).</li>
+                                    <li><b class="text-rose-700">Wawu (الْوَاوُ)</b> apabila berbentuk <b>Jamak Mudzakkar Salim</b> (jamak laki-laki beraturan).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BAGIAN 3: CONTOH TATHBIQ INTERAKTIF -->
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3 flex items-center gap-2">
+                            <span>✨</span> Contoh Penerapan (<span class="font-arab text-2xl">أَمْثِلَةُ التَّطْبِيقِ</span>)
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Contoh 1: Mufrad (Dhammah) -->
+                            <div onclick="toggleIrab('irab1')" class="pixar-card pixar-card-hover p-5 cursor-pointer bg-white border-2 border-emerald-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">1. Tanda Rafa': Dhammah (Mufrad)</span>
+                                    <span class="text-xs text-slate-400"><i class="fa-solid fa-hand-pointer"></i> Klik bedah</span>
+                                </div>
+                                <p class="font-arab text-3xl text-center font-bold text-slate-800 my-3">
+                                    <span class="text-sky-600 underline decoration-sky-300">الطَّالِبُ</span> <span class="text-amber-600 underline decoration-amber-300">مُجْتَهِدٌ</span>
+                                </p>
+                                <p class="text-center text-sm text-slate-600 font-medium">"Santri/Pelajar itu bersungguh-sungguh"</p>
+                                <div id="irab1" class="hidden mt-3 pt-3 border-t border-slate-100 text-xs sm:text-sm space-y-1 bg-slate-50 p-3 rounded-xl">
+                                    <p><b class="text-sky-600">الطَّالِبُ :</b> Mubtada' marfu', tanda rafa'-nya <b>Dhammah</b> karena Isim Mufrad.</p>
+                                    <p><b class="text-amber-600">مُجْتَهِدٌ :</b> Khobar marfu', tanda rafa'-nya <b>Dhammah</b> karena Isim Mufrad.</p>
+                                </div>
+                            </div>
+
+                            <!-- Contoh 2: Jamak Mudzakkar Salim (Wawu) -->
+                            <div onclick="toggleIrab('irab2')" class="pixar-card pixar-card-hover p-5 cursor-pointer bg-white border-2 border-rose-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="bg-rose-100 text-rose-800 text-xs font-bold px-3 py-1 rounded-full">2. Tanda Rafa': Wawu (Jamak Mudzakkar Salim)</span>
+                                    <span class="text-xs text-slate-400"><i class="fa-solid fa-hand-pointer"></i> Klik bedah</span>
+                                </div>
+                                <p class="font-arab text-3xl text-center font-bold text-slate-800 my-3">
+                                    <span class="text-sky-600 underline decoration-sky-300">الْمُسْلِمُونَ</span> <span class="text-amber-600 underline decoration-amber-300">صَادِقُونَ</span>
+                                </p>
+                                <p class="text-center text-sm text-slate-600 font-medium">"Orang-orang muslim itu jujur"</p>
+                                <div id="irab2" class="hidden mt-3 pt-3 border-t border-slate-100 text-xs sm:text-sm space-y-1 bg-slate-50 p-3 rounded-xl">
+                                    <p><b class="text-sky-600">الْمُسْلِمُونَ :</b> Mubtada' marfu', tanda rafa'-nya <b>Wawu</b> karena Jamak Mudzakkar Salim.</p>
+                                    <p><b class="text-amber-600">صَادِقُونَ :</b> Khobar marfu', tanda rafa'-nya <b>Wawu</b> karena Jamak Mudzakkar Salim.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 text-center">
+                        <button onclick="switchTab('gim')" class="pixar-btn btn-purple px-8 py-3.5 text-lg font-bold">
+                            Uji Pemahaman di Gim Seru! <i class="fa-solid fa-gamepad ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= 4. GIM INTERAKTIF (3 GIM) ================= -->
+            <section id="sec-gim" class="hidden space-y-6">
+                <div class="pixar-card p-6 sm:p-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl shadow-inner">
+                                🎮
+                            </div>
+                            <div>
+                                <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Arena Gim Nahwu 3D</h2>
+                                <p class="text-slate-500 text-sm">Pilih 1 dari 3 gim seru untuk melatih kemampuanmu!</p>
+                            </div>
+                        </div>
+                        <div class="bg-amber-100 border-2 border-amber-300 px-4 py-2 rounded-2xl flex items-center gap-2 self-start">
+                            <span class="text-xl">⭐</span>
+                            <span class="font-bold text-amber-900">Poin Gim: <span id="total-game-score">0</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Pemilih 3 Gim -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                        <button onclick="selectGame(1)" id="tab-game-1" class="pixar-btn btn-blue p-3.5 text-left flex items-center gap-3">
+                            <span class="text-2xl bg-white/20 p-2 rounded-xl">🔍</span>
+                            <div>
+                                <div class="font-bold text-sm sm:text-base">Gim 1: Detektif Nahwu</div>
+                                <div class="text-xs text-sky-100">Tebak Mubtada' / Khobar</div>
+                            </div>
+                        </button>
+
+                        <button onclick="selectGame(2)" id="tab-game-2" class="pixar-btn btn-emerald p-3.5 text-left flex items-center gap-3">
+                            <span class="text-2xl bg-white/20 p-2 rounded-xl">🧩</span>
+                            <div>
+                                <div class="font-bold text-sm sm:text-base">Gim 2: Rakit Jumlah</div>
+                                <div class="text-xs text-emerald-100">Jodohkan Mubtada & Khobar</div>
+                            </div>
+                        </button>
+
+                        <button onclick="selectGame(3)" id="tab-game-3" class="pixar-btn btn-amber p-3.5 text-left flex items-center gap-3">
+                            <span class="text-2xl bg-white/20 p-2 rounded-xl">⚡</span>
+                            <div>
+                                <div class="font-bold text-sm sm:text-base">Gim 3: Kuis Tanda Rafa'</div>
+                                <div class="text-xs text-amber-100">Dhammah atau Wawu?</div>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- AREA GIM 1: DETEKTIF MUBTADA & KHOBAR -->
+                    <div id="game-panel-1" class="bg-sky-50 border-2 border-sky-200 rounded-3xl p-6 text-center space-y-5">
+                        <span class="inline-block bg-sky-600 text-white text-xs font-bold px-4 py-1 rounded-full">GIM 1 • DETEKTIF KALIMAT</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800">Perhatikan kata yang <span class="text-rose-600 underline">berwarna merah</span> pada kalimat berikut. Apakah kedudukannya?</h3>
+                        
+                        <div class="pixar-card py-6 px-4 max-w-xl mx-auto bg-white">
+                            <p id="g1-sentence" class="font-arab text-3xl sm:text-4xl font-bold text-slate-800"></p>
+                            <p id="g1-meaning" class="text-sm text-slate-500 mt-2"></p>
+                        </div>
+
+                        <div class="flex flex-wrap justify-center gap-4 pt-2">
+                            <button onclick="answerGame1('mubtada')" class="pixar-btn btn-blue px-8 py-4 text-lg font-bold min-w-[180px]">
+                                🟦 MUBTADA' (<span class="font-arab">مُبْتَدَأ</span>)
+                            </button>
+                            <button onclick="answerGame1('khobar')" class="pixar-btn btn-amber px-8 py-4 text-lg font-bold min-w-[180px]">
+                                🟧 KHOBAR (<span class="font-arab">خَبَر</span>)
+                            </button>
+                        </div>
+                        <p id="g1-feedback" class="font-bold text-base min-h-[24px]"></p>
+                    </div>
+
+                    <!-- AREA GIM 2: RAKIT JUMLAH ISMIYYAH (PASANGKAN MUBTADA & KHOBAR) -->
+                    <div id="game-panel-2" class="hidden bg-emerald-50 border-2 border-emerald-200 rounded-3xl p-6 space-y-5">
+                        <div class="text-center">
+                            <span class="inline-block bg-emerald-600 text-white text-xs font-bold px-4 py-1 rounded-full">GIM 2 • RAKIT JUMLAH ISMIYYAH</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-800 mt-2">Klik <b>Mubtada'</b> di kanan, lalu klik <b>Khobar</b> yang cocok di kiri!</h3>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 max-w-2xl mx-auto" dir="rtl">
+                            <!-- Kolom Mubtada (Kanan dalam Arab) -->
+                            <div class="space-y-3">
+                                <div class="text-center font-bold text-sky-800 bg-sky-200/70 py-1.5 rounded-xl text-sm">المُبْتَدَأُ (Awal Kalimat)</div>
+                                <div id="g2-mubtada-list" class="space-y-2.5"></div>
+                            </div>
+
+                            <!-- Kolom Khobar (Kiri dalam Arab) -->
+                            <div class="space-y-3">
+                                <div class="text-center font-bold text-amber-800 bg-amber-200/70 py-1.5 rounded-xl text-sm">الْخَبَرُ (Penyempurna)</div>
+                                <div id="g2-khobar-list" class="space-y-2.5"></div>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <button onclick="initGame2()" class="pixar-btn bg-white text-emerald-700 border-2 border-emerald-300 px-5 py-2 text-sm font-bold">
+                                <i class="fa-solid fa-rotate-right mr-1"></i> Acak Ulang Kartu
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- AREA GIM 3: TANGKAP TANDA RAFA' (DHAMMAH VS WAWU) -->
+                    <div id="game-panel-3" class="hidden bg-amber-50 border-2 border-amber-200 rounded-3xl p-6 text-center space-y-5">
+                        <span class="inline-block bg-amber-600 text-white text-xs font-bold px-4 py-1 rounded-full">GIM 3 • TANTANGAN TANDA RAFA'</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800">Apakah tanda rafa' (<span class="font-arab">عَلَامَةُ الرَّفْعِ</span>) pada kata berikut?</h3>
+
+                        <div class="pixar-card py-6 px-4 max-w-md mx-auto bg-white">
+                            <p id="g3-word" class="font-arab text-4xl sm:text-5xl font-bold text-indigo-700"></p>
+                            <p id="g3-hint" class="text-sm text-slate-500 mt-2"></p>
+                        </div>
+
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <button onclick="answerGame3('dhammah')" class="pixar-btn btn-emerald px-6 py-4 text-base sm:text-lg font-bold min-w-[200px]">
+                                الضَّمَّةُ (Dhammah - Mufrad)
+                            </button>
+                            <button onclick="answerGame3('wawu')" class="pixar-btn btn-rose px-6 py-4 text-base sm:text-lg font-bold min-w-[200px]">
+                                الْوَاوُ (Wawu - Jamak Mudzakkar)
+                            </button>
+                        </div>
+                        <p id="g3-feedback" class="font-bold text-base min-h-[24px]"></p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ================= 5. KUIS EVALUASI (5 SOAL PG 4 PILIHAN) ================= -->
+            <section id="sec-kuis" class="hidden space-y-6">
+                <div class="pixar-card p-6 sm:p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl shadow-inner">
+                                🏆
+                            </div>
+                            <div>
+                                <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">Kuis Evaluasi Nahwu</h2>
+                                <p class="text-slate-500 text-sm">5 Soal Pilihan Ganda • Pilih jawaban yang paling tepat</p>
+                            </div>
+                        </div>
+                        <span id="quiz-progress-badge" class="bg-rose-100 text-rose-800 px-4 py-1.5 rounded-full text-sm font-bold border border-rose-200">
+                            Soal 1 dari 5
+                        </span>
+                    </div>
+
+                    <!-- Kontainer Pertanyaan Kuis -->
+                    <div id="quiz-container" class="space-y-6">
+                        <div class="bg-rose-50/70 border-2 border-rose-200 rounded-3xl p-5 sm:p-6">
+                            <p id="quiz-question" class="text-lg sm:text-xl font-bold text-slate-800 leading-relaxed"></p>
+                        </div>
+
+                        <div id="quiz-options" class="grid grid-cols-1 gap-3">
+                            <!-- Opsi A, B, C, D dirender oleh JS -->
+                        </div>
+
+                        <div class="flex justify-between items-center pt-2">
+                            <button id="quiz-prev-btn" onclick="prevQuiz()" class="pixar-btn bg-slate-200 text-slate-700 px-5 py-2.5 font-bold disabled:opacity-40">
+                                <i class="fa-solid fa-chevron-left mr-1"></i> Sebelumnya
+                            </button>
+                            <button id="quiz-next-btn" onclick="nextQuiz()" class="pixar-btn btn-rose px-6 py-3 font-bold">
+                                Selanjutnya <i class="fa-solid fa-chevron-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kontainer Hasil Kuis -->
+                    <div id="quiz-result" class="hidden text-center space-y-6 py-4">
+                        <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-amber-400 to-yellow-200 flex items-center justify-center text-5xl shadow-lg border-4 border-white animate-bounce">
+                            🎓
+                        </div>
+                        <div>
+                            <h3 class="text-2xl sm:text-3xl font-bold text-slate-800">Mumtaz! Kuis Selesai</h3>
+                            <p class="text-slate-600 mt-1">Berikut adalah hasil pencapaian belajarmu:</p>
+                        </div>
+
+                        <div class="pixar-card max-w-sm mx-auto p-6 bg-gradient-to-b from-sky-50 to-white border-2 border-sky-200">
+                            <div class="text-sm font-bold text-slate-500 uppercase">Nilai Akhir</div>
+                            <div id="final-score" class="text-5xl font-pixar font-bold text-sky-600 my-2">100</div>
+                            <div id="final-predikat" class="inline-block px-4 py-1 rounded-full text-sm font-bold bg-emerald-100 text-emerald-800">
+                                Sangat Memuaskan
+                            </div>
+                        </div>
+
+                        <div id="quiz-review" class="text-left space-y-3 max-w-2xl mx-auto">
+                            <!-- Review jawaban muncul di sini -->
+                        </div>
+
+                        <button onclick="resetQuiz()" class="pixar-btn btn-blue px-8 py-3.5 text-lg font-bold">
+                            <i class="fa-solid fa-rotate-right mr-2"></i> Ulangi Kuis
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= 6. PENGEMBANG ================= -->
+            <section id="sec-pengembang" class="hidden space-y-6">
+                <div class="pixar-card p-6 sm:p-10 text-center max-w-2xl mx-auto relative overflow-hidden">
+                    <div class="w-32 h-32 mx-auto rounded-3xl bg-gradient-to-br from-teal-400 to-emerald-600 p-1.5 shadow-xl mb-5 animate-float">
+                        <div class="w-full h-full bg-sky-50 rounded-2xl flex items-center justify-center overflow-hidden">
+                            <!-- Ilustrasi Kartun Ustadzah Berjilbab Gaya 3D Pixar -->
+                            <svg viewBox="0 0 120 120" class="w-full h-full">
+                                <defs>
+                                    <radialGradient id="hijabGrad" cx="40%" cy="30%" r="70%">
+                                        <stop offset="0%" stop-color="#5eead4"/>
+                                        <stop offset="65%" stop-color="#0d9488"/>
+                                        <stop offset="100%" stop-color="#115e59"/>
+                                    </radialGradient>
+                                    <radialGradient id="faceGrad" cx="45%" cy="40%" r="65%">
+                                        <stop offset="0%" stop-color="#fff1e6"/>
+                                        <stop offset="100%" stop-color="#fed7aa"/>
+                                    </radialGradient>
+                                </defs>
+                                <!-- Latar Lingkaran Lembut -->
+                                <circle cx="60" cy="60" r="56" fill="#e0f2fe"/>
+                                <!-- Siluet Jilbab Syar'i 3D -->
+                                <path d="M24 116 C20 74, 28 24, 60 24 C92 24, 100 74, 96 116 Z" fill="url(#hijabGrad)"/>
+                                <!-- Lipatan/Bayangan Lembut Jilbab -->
+                                <path d="M34 86 Q60 104 86 86 L92 116 L28 116 Z" fill="#0f766e" opacity="0.55"/>
+                                <!-- Ciput / Inner Jilbab -->
+                                <path d="M39 50 C39 34, 81 34, 81 50 Z" fill="#fef3c7"/>
+                                <!-- Wajah Kartun 3D -->
+                                <circle cx="60" cy="55" r="21" fill="url(#faceGrad)"/>
+                                <!-- Pipi Merona Pixar -->
+                                <circle cx="47" cy="61" r="4" fill="#fda4af" opacity="0.75"/>
+                                <circle cx="73" cy="61" r="4" fill="#fda4af" opacity="0.75"/>
+                                <!-- Alis Lembut -->
+                                <path d="M47 47 Q51 44.5 55 47" stroke="#78350f" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                <path d="M65 47 Q69 44.5 73 47" stroke="#78350f" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                <!-- Mata Besar Ekspresif + Kilau -->
+                                <circle cx="51" cy="53" r="4" fill="#1e293b"/>
+                                <circle cx="52.5" cy="51.5" r="1.5" fill="#ffffff"/>
+                                <circle cx="69" cy="53" r="4" fill="#1e293b"/>
+                                <circle cx="70.5" cy="51.5" r="1.5" fill="#ffffff"/>
+                                <!-- Senyum Ramah -->
+                                <path d="M54 64 Q60 70 66 64" stroke="#9a3412" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                                <!-- Bros Bunga Kecil di Jilbab -->
+                                <circle cx="60" cy="83" r="4.5" fill="#fbbf24" stroke="#ffffff" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <span class="bg-teal-100 text-teal-800 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider border border-teal-200">
+                        Profil Pengembang Media
+                    </span>
+
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-3">
+                        Fitriyani
+                    </h2>
+                    <p class="text-teal-700 font-bold text-base sm:text-lg mt-1">
+                        Pondok Pesantren Daar el-Qolam 3 Kampus Dza 'Izza
+                    </p>
+
+                    <div class="mt-6 bg-slate-50 border-2 border-slate-200/80 rounded-2xl p-5 text-sm sm:text-base text-slate-600 space-y-2">
+                        <p><b>Mata Pelajaran:</b> Nahwu Tathbiqy (Kelas 2 SMP Pondok Pesantren)</p>
+                        <p><b>Topik Bahasan:</b> Al-Mubtada' wa Al-Khabar (Bab Isim-Isim Marfu')</p>
+                        <p class="text-xs text-slate-400 pt-2">Dikembangkan untuk memudahkan santri memahami kaidah bahasa Arab secara interaktif, aplikatif, dan menyenangkan.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- SCRIPT LOGIKA APLIKASI, AUDIO TONE.JS, GIM & KUIS -->
+    <script>
+        // ================= 1. EFEK SUARA (TONE.JS) =================
+        let synth = null;
+        function playTone(type) {
+            try {
+                if (!synth) {
+                    synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                }
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                const now = Tone.now();
+                if (type === 'click') {
+                    synth.triggerAttackRelease("C5", "32n", now);
+                } else if (type === 'correct') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5"], "16n", now);
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease(["E3", "Eb3"], "8n", now);
+                } else if (type === 'win') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5", "C6"], "8n", now);
+                }
+            } catch (e) {
+                // Abaikan jika browser memblokir audio sebelum interaksi
+            }
+        }
+
+        // ================= 2. NOTIFIKASI TOAST PENGGANTI ALERT =================
+        let toastTimeout;
+        function showToast(msg, icon = "✨") {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-msg').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            box.classList.remove('translate-x-[150%]', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('translate-x-[150%]', 'opacity-0');
+            }, 3000);
+        }
+
+        // ================= 3. NAVIGASI TAB UTAMA =================
+        const tabs = ['panduan', 'tujuan', 'materi', 'gim', 'kuis', 'pengembang'];
+        function switchTab(target) {
+            playTone('click');
+            tabs.forEach(t => {
+                const sec = document.getElementById('sec-' + t);
+                const nav = document.getElementById('nav-' + t);
+                if (t === target) {
+                    sec.classList.remove('hidden');
+                    nav.classList.add('ring-4', 'ring-yellow-300', 'scale-105');
+                } else {
+                    sec.classList.add('hidden');
+                    nav.classList.remove('ring-4', 'ring-yellow-300', 'scale-105');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toggle Bedah I'rab di Menu Materi
+        function toggleIrab(id) {
+            playTone('click');
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        // ================= 4. LOGIKA 3 GIM INTERAKTIF =================
+        let totalScore = 0;
+        function addScore(pts) {
+            totalScore += pts;
+            document.getElementById('total-game-score').textContent = totalScore;
+        }
+
+        function selectGame(num) {
+            playTone('click');
+            [1, 2, 3].forEach(n => {
+                document.getElementById('game-panel-' + n).classList.toggle('hidden', n !== num);
+            });
+        }
+
+        // --- GIM 1: DETEKTIF MUBTADA & KHOBAR ---
+        const game1Data = [
+            { html: '<span class="text-rose-600">الْمَسْجِدُ</span> كَبِيرٌ', meaning: 'Masjid itu besar', answer: 'mubtada' },
+            { html: 'الْعِلْمُ <span class="text-rose-600">نُورٌ</span>', meaning: 'Ilmu itu cahaya', answer: 'khobar' },
+            { html: '<span class="text-rose-600">الْمُعَلِّمُونَ</span> مَاهِرُونَ', meaning: 'Para guru itu pandai', answer: 'mubtada' },
+            { html: 'الْكِتَابُ <span class="text-rose-600">مُفِيدٌ</span>', meaning: 'Buku itu bermanfaat', answer: 'khobar' },
+            { html: '<span class="text-rose-600">الْمُؤْمِنُونَ</span> إِخْوَةٌ', meaning: 'Orang-orang mukmin itu bersaudara', answer: 'mubtada' },
+            { html: 'الْفَصْلُ <span class="text-rose-600">نَظِيفٌ</span>', meaning: 'Kelas itu bersih', answer: 'khobar' }
+        ];
+        let g1Index = 0;
+
+        function loadGame1() {
+            const item = game1Data[g1Index % game1Data.length];
+            document.getElementById('g1-sentence').innerHTML = item.html;
+            document.getElementById('g1-meaning').textContent = `"${item.meaning}"`;
+            document.getElementById('g1-feedback').textContent = '';
+        }
+
+        function answerGame1(choice) {
+            const item = game1Data[g1Index % game1Data.length];
+            const fb = document.getElementById('g1-feedback');
+            if (choice === item.answer) {
+                playTone('correct');
+                addScore(10);
+                fb.textContent = "🎉 Benar sekali! +10 Poin";
+                fb.className = "font-bold text-base text-emerald-600";
+                showToast("Jawaban Tepat! +10 Poin", "🌟");
+                setTimeout(() => {
+                    g1Index++;
+                    loadGame1();
+                }, 1000);
+            } else {
+                playTone('wrong');
+                fb.textContent = "❌ Kurang tepat! Ingat: Mubtada' di awal kalimat, Khobar penyempurna makna.";
+                fb.className = "font-bold text-base text-rose-600";
+            }
+        }
+
+        // --- GIM 2: RAKIT JUMLAH ISMIYYAH (MATCHING) ---
+        const pairsData = [
+            { id: 1, mubtada: 'الطَّالِبُ', khobar: 'مُجْتَهِدٌ' },
+            { id: 2, mubtada: 'الْمُسْلِمُونَ', khobar: 'صَادِقُونَ' },
+            { id: 3, mubtada: 'الْمَدْرَسَةُ', khobar: 'جَمِيلَةٌ' },
+            { id: 4, mubtada: 'الْمُجْتَهِدُونَ', khobar: 'نَاجِحُونَ' }
+        ];
+        let selectedMubtada = null;
+        let matchedIds = [];
+
+        function initGame2() {
+            selectedMubtada = null;
+            matchedIds = [];
+            const mList = document.getElementById('g2-mubtada-list');
+            const kList = document.getElementById('g2-khobar-list');
+            mList.innerHTML = '';
+            kList.innerHTML = '';
+
+            const shuffledK = [...pairsData].sort(() => Math.random() - 0.5);
+
+            pairsData.forEach(p => {
+                const btnM = document.createElement('button');
+                btnM.id = 'mub-' + p.id;
+                btnM.className = 'w-full pixar-btn bg-white border-2 border-sky-300 text-sky-900 py-3 px-4 font-arab text-2xl font-bold shadow-sm hover:bg-sky-100';
+                btnM.textContent = p.mubtada;
+                btnM.onclick = () => selectMubtadaCard(p.id);
+                mList.appendChild(btnM);
+            });
+
+            shuffledK.forEach(p => {
+                const btnK = document.createElement('button');
+                btnK.id = 'kho-' + p.id;
+                btnK.className = 'w-full pixar-btn bg-white border-2 border-amber-300 text-amber-900 py-3 px-4 font-arab text-2xl font-bold shadow-sm hover:bg-amber-100';
+                btnK.textContent = p.khobar;
+                btnK.onclick = () => selectKhobarCard(p.id);
+                kList.appendChild(btnK);
+            });
+        }
+
+        function selectMubtadaCard(id) {
+            if (matchedIds.includes(id)) return;
+            playTone('click');
+            selectedMubtada = id;
+            pairsData.forEach(p => {
+                const el = document.getElementById('mub-' + p.id);
+                if (!matchedIds.includes(p.id)) {
+                    el.classList.remove('ring-4', 'ring-sky-500', 'bg-sky-200');
+                }
+            });
+            document.getElementById('mub-' + id).classList.add('ring-4', 'ring-sky-500', 'bg-sky-200');
+        }
+
+        function selectKhobarCard(id) {
+            if (matchedIds.includes(id)) return;
+            if (!selectedMubtada) {
+                showToast("Pilih Mubtada' (kolom kanan) terlebih dahulu!", "👉");
+                return;
+            }
+            if (selectedMubtada === id) {
+                playTone('correct');
+                matchedIds.push(id);
+                addScore(15);
+                const mEl = document.getElementById('mub-' + id);
+                const kEl = document.getElementById('kho-' + id);
+                mEl.className = 'w-full rounded-2xl bg-emerald-500 text-white py-3 px-4 font-arab text-2xl font-bold opacity-80 cursor-default';
+                kEl.className = 'w-full rounded-2xl bg-emerald-500 text-white py-3 px-4 font-arab text-2xl font-bold opacity-80 cursor-default';
+                selectedMubtada = null;
+                showToast("Jumlah Ismiyyah Sempurna! +15 Poin", "🧩");
+                if (matchedIds.length === pairsData.length) {
+                    playTone('win');
+                    showToast("Hebat! Semua pasangan kalimat berhasil dirakit!", "🏆");
+                }
+            } else {
+                playTone('wrong');
+                showToast("Pasangan kurang sesuai (perhatikan mufrad/jamaknya)!", "⚠️");
+            }
+        }
+
+        // --- GIM 3: TANTANGAN TANDA RAFA' (DHAMMAH VS WAWU) ---
+        const game3Data = [
+            { word: 'الْمُؤْمِنُونَ', hint: 'Jamak Mudzakkar Salim (Orang-orang beriman)', ans: 'wawu' },
+            { word: 'الْقَلَمُ', hint: 'Isim Mufrad (Pena)', ans: 'dhammah' },
+            { word: 'صَابِرُونَ', hint: 'Jamak Mudzakkar Salim (Orang-orang yang sabar)', ans: 'wawu' },
+            { word: 'الْأُسْتَاذُ', hint: 'Isim Mufrad (Ustadz/Guru)', ans: 'dhammah' },
+            { word: 'الْمُجَاهِدُونَ', hint: 'Jamak Mudzakkar Salim (Para pejuang)', ans: 'wawu' },
+            { word: 'مُجْتَهِدٌ', hint: 'Isim Mufrad (Bersungguh-sungguh)', ans: 'dhammah' }
+        ];
+        let g3Index = 0;
+
+        function loadGame3() {
+            const item = game3Data[g3Index % game3Data.length];
+            document.getElementById('g3-word').textContent = item.word;
+            document.getElementById('g3-hint').textContent = item.hint;
+            document.getElementById('g3-feedback').textContent = '';
+        }
+
+        function answerGame3(choice) {
+            const item = game3Data[g3Index % game3Data.length];
+            const fb = document.getElementById('g3-feedback');
+            if (choice === item.ans) {
+                playTone('correct');
+                addScore(10);
+                fb.textContent = "✅ Tepat! Tanda rafa'-nya sesuai kaidah. +10 Poin";
+                fb.className = "font-bold text-base text-emerald-600";
+                showToast("Tepat Sekali! +10 Poin", "⚡");
+                setTimeout(() => {
+                    g3Index++;
+                    loadGame3();
+                }, 1000);
+            } else {
+                playTone('wrong');
+                fb.textContent = "❌ Salah! Ingat: Dhammah untuk Mufrad, Wawu untuk Jamak Mudzakkar Salim.";
+                fb.className = "font-bold text-base text-rose-600";
+            }
+        }
+
+        // ================= 5. KUIS EVALUASI (5 SOAL PG, 4 PILIHAN) =================
+        const quizQuestions = [
+            {
+                q: "1. Menurut kaidah Nahwu, apakah yang dimaksud dengan Al-Mubtada' (المُبْتَدَأُ)?",
+                options: [
+                    "Isim marfu' yang terbebas dari amil lafzhiyah dan umumnya terletak di awal kalimat",
+                    "Isim manshub yang terletak setelah fi'il dan fa'il",
+                    "Bagian yang menyempurnakan makna kalimat di akhir jumlah fi'liyyah",
+                    "Huruf jar yang memajrurkan isim setelahnya"
+                ],
+                correct: 0,
+                explain: "Al-Mubtada' adalah isim marfu' yang bebas dari amil lafzhiyah selain za'idah dan umumnya berada di awal kalimat."
+            },
+            {
+                q: "2. Gabungan antara Mubtada' dan Khobar yang membentuk kalimat sempurna disebut dengan...",
+                options: [
+                    "Al-Jumlah Al-Fi'liyyah (الجملة الفعلية)",
+                    "Al-Jumlah Al-Ismiyyah (الجملة الاسمية)",
+                    "Syibhul Jumlah (شبه الجملة)",
+                    "Al-Idhafah (الإضافة)"
+                ],
+                correct: 1,
+                explain: "Sesuai kaidah: Khobar menyempurnakan faedah bersama Mubtada' dan membentuk Jumlah Ismiyyah."
+            },
+            {
+                q: "3. Bagaimanakah hukum i'rab bagi Mubtada' dan Khobar?",
+                options: [
+                    "Selalu Nashab (المنصوب)",
+                    "Selalu Jar (المجرور)",
+                    "Selalu Rafa' (الرفع دائماً)",
+                    "Selalu Jazm (الجزم)"
+                ],
+                correct: 2,
+                explain: "Hukum i'rab Mubtada' dan Khobar adalah selalu Rafa' (Marfu')."
+            },
+            {
+                q: "4. Perhatikan kalimat: (الْمُعَلِّمُونَ مُخْلِصُونَ). Apakah tanda rafa' pada Mubtada' dan Khobar tersebut?",
+                options: [
+                    "Dhammah, karena berbentuk Isim Mufrad",
+                    "Alif, karena berbentuk Isim Mutsanna",
+                    "Kasrah, karena Jamak Muannats Salim",
+                    "Wawu, karena berbentuk Jamak Mudzakkar Salim"
+                ],
+                correct: 3,
+                explain: "Kata الْمُعَلِّمُونَ dan مُخْلِصُونَ berbentuk Jamak Mudzakkar Salim sehingga tanda rafa'-nya adalah Wawu (الواو)."
+            },
+            {
+                q: "5. Manakah di antara kalimat berikut yang merupakan contoh susunan Mubtada' dan Khobar yang BENAR?",
+                options: [
+                    "الطَّالِبَ نَشِيطًا",
+                    "الطَّالِبُ نَشِيطٌ",
+                    "الطَّالِبِ نَشِيطٍ",
+                    "يَكْتُبُ الطَّالِبُ"
+                ],
+                correct: 1,
+                explain: "الطَّالِبُ نَشِيطٌ benar karena keduanya isim mufrad yang marfu' dengan tanda dhammah."
+            }
+        ];
+
+        let currentQuiz = 0;
+        let userAnswers = new Array(quizQuestions.length).fill(null);
+
+        function renderQuiz() {
+            const qObj = quizQuestions[currentQuiz];
+            document.getElementById('quiz-progress-badge').textContent = `Soal ${currentQuiz + 1} dari ${quizQuestions.length}`;
+            document.getElementById('quiz-question').textContent = qObj.q;
+
+            const optsDiv = document.getElementById('quiz-options');
+            optsDiv.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D'];
+            qObj.options.forEach((opt, idx) => {
+                const isSelected = userAnswers[currentQuiz] === idx;
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center gap-4 font-medium ${
+                    isSelected 
+                    ? 'bg-rose-500 text-white border-rose-600 shadow-md scale-[1.01]' 
+                    : 'bg-white text-slate-700 border-slate-200 hover:border-rose-300 hover:bg-rose-50/40'
+                }`;
+                btn.innerHTML = `
+                    <span class="w-9 h-9 rounded-xl flex items-center justify-center font-pixar font-bold flex-shrink-0 ${
+                        isSelected ? 'bg-white text-rose-600' : 'bg-slate-100 text-slate-600'
+                    }">${letters[idx]}</span>
+                    <span class="text-sm sm:text-base">${opt}</span>
+                `;
+                btn.onclick = () => {
+                    playTone('click');
+                    userAnswers[currentQuiz] = idx;
+                    renderQuiz();
+                };
+                optsDiv.appendChild(btn);
+            });
+
+            document.getElementById('quiz-prev-btn').disabled = currentQuiz === 0;
+            const nextBtn = document.getElementById('quiz-next-btn');
+            if (currentQuiz === quizQuestions.length - 1) {
+                nextBtn.innerHTML = 'Selesai & Lihat Nilai <i class="fa-solid fa-check-circle ml-1"></i>';
+            } else {
+                nextBtn.innerHTML = 'Selanjutnya <i class="fa-solid fa-chevron-right ml-1"></i>';
+            }
+        }
+
+        function prevQuiz() {
+            if (currentQuiz > 0) {
+                playTone('click');
+                currentQuiz--;
+                renderQuiz();
+            }
+        }
+
+        function nextQuiz() {
+            if (userAnswers[currentQuiz] === null) {
+                showToast("Silakan pilih salah satu jawaban (A, B, C, atau D) dulu!", "📝");
+                return;
+            }
+            if (currentQuiz < quizQuestions.length - 1) {
+                playTone('click');
+                currentQuiz++;
+                renderQuiz();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            playTone('win');
+            let correctCount = 0;
+            const reviewDiv = document.getElementById('quiz-review');
+            reviewDiv.innerHTML = '';
+
+            quizQuestions.forEach((q, idx) => {
+                const isCorrect = userAnswers[idx] === q.correct;
+                if (isCorrect) correctCount++;
+
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl border-2 ${isCorrect ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'}`;
+                card.innerHTML = `
+                    <div class="font-bold text-slate-800 text-sm">${q.q}</div>
+                    <div class="text-xs mt-1 font-semibold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                        ${isCorrect ? '✅ Jawabanmu Benar' : '❌ Jawabanmu: ' + q.options[userAnswers[idx]]}
+                    </div>
+                    <div class="text-xs text-slate-600 mt-1 bg-white/80 p-2 rounded-lg">
+                        <b>Pembahasan:</b> ${q.explain}
+                    </div>
+                `;
+                reviewDiv.appendChild(card);
+            });
+
+            const score = correctCount * 20;
+            document.getElementById('final-score').textContent = score;
+            const predikat = document.getElementById('final-predikat');
+            if (score >= 80) {
+                predikat.textContent = "Mumtaz (Sangat Memuaskan)";
+                predikat.className = "inline-block px-4 py-1 rounded-full text-sm font-bold bg-emerald-100 text-emerald-800";
+            } else if (score >= 60) {
+                predikat.textContent = "Jayyid (Cukup Baik)";
+                predikat.className = "inline-block px-4 py-1 rounded-full text-sm font-bold bg-amber-100 text-amber-800";
+            } else {
+                predikat.textContent = "Perlu Muroja'ah Kembali";
+                predikat.className = "inline-block px-4 py-1 rounded-full text-sm font-bold bg-rose-100 text-rose-800";
+            }
+
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+        }
+
+        function resetQuiz() {
+            playTone('click');
+            currentQuiz = 0;
+            userAnswers = new Array(quizQuestions.length).fill(null);
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            renderQuiz();
+        }
+
+        // ================= INISIALISASI HALAMAN =================
+        window.onload = function () {
+            switchTab('panduan');
+            loadGame1();
+            initGame2();
+            loadGame3();
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
